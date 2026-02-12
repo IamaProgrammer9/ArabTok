@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { SideBar } from "./components/side-bar/side-bar";
+import { VideosPlayer } from "./components/videos-player/videos-player";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [SideBar, VideosPlayer],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

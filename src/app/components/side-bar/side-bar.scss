@@ -1,0 +1,101 @@
+:host {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: start;
+    flex-direction: column;
+    gap: 0.7rem;
+    background-color: transparent;
+    background-color: #08080f;
+    padding: 12px;
+    box-sizing: border-box;
+    color: white;
+    padding-top: 20px;
+    box-sizing: border-box;
+}
+
+.logo {
+    height: 2.5rem;
+    width: auto;
+    object-fit: contain;
+}
+
+.search-bar {
+    width: 100%;
+    height: 1.9rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    background-color: rgba(255, 255, 255, 0.035);
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.065);
+
+    input {
+        background-color: transparent;
+        border: none;
+        color: #fff;
+        padding: 8px 12px;
+        box-sizing: border-box;
+        outline: none;
+    }
+
+    .search {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: none;
+        background-color: transparent;
+    }
+
+    .search-icon {
+        color: #535353;
+        font-size: 1.35rem;
+        padding-right: 3px;
+    }
+}
+
+.sidebar-item {
+    width: 100%;
+    height: 2rem;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    gap: 10px;
+    background-color: transparent;
+    transition: border 0.2s ease-in-out;
+    border-radius: 25px;
+    border: 1px solid transparent;
+    padding: 18px 8px;
+    box-sizing: border-box;
+}
+
+.sidebar-item:hover {
+    background-color: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    cursor: pointer;
+}
+
+.signin-button {
+    width: 100%;
+    height: 2.1rem;
+    border-radius: 8px;
+    border: none;
+    background-color: rgb(241, 0, 129);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 90%;
+    cursor: pointer;
+    transition: border 0.1s ease-in-out, background-color 0.15s ease-in;
+    
+    span {
+        font-size: 20px;
+    }
+}
+
+.signin-button:hover {
+    background-color: rgb(226, 0, 120);
+}

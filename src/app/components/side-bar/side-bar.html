@@ -1,0 +1,39 @@
+<img src="assets/brand/logo.png" alt="ArabTok Logo" class="logo">
+<div class="search-bar">
+    <input type="text" placeholder="Search" class="search-input">
+    <button class="search">
+        <span class="search-icon material-symbols-rounded">search</span>
+    </button>
+</div>
+<div class="sidebar-item">
+    <span class="material-symbols-rounded">home</span>
+    <span class="item-label">Home</span>
+</div>
+<div class="sidebar-item">
+    <span class="material-symbols-rounded">local_fire_department</span>
+    <span class="item-label">Trending</span>
+</div>
+<div class="sidebar-item">
+    <span class="material-symbols-rounded">subscriptions</span>
+    <span class="item-label">Subscriptions</span>
+</div>
+<div class="sidebar-item">
+    <span class="material-symbols-rounded">live_tv</span>
+    <span class="item-label">Live</span>
+</div>
+<div class="sidebar-item">
+    <span class="material-symbols-rounded">sports_esports</span>
+    <span class="item-label">Gaming</span>
+</div>
+<div class="sidebar-item">
+    <span class="material-symbols-rounded">account_circle</span>
+    <span class="item-label">Account</span>
+</div>
+@if (is_signed_in) {
+
+} @else {
+    <button class="signin-button">
+        <span class="material-symbols-rounded">login</span>
+        Log in
+    </button>
+}
