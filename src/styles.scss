@@ -15,3 +15,36 @@ html, body {
         'opsz' 48;
     color: white;
 }
+
+.video {
+    max-height: 97vh;   /* or any value: 500px, 600px, etc */
+    width: auto;
+    height: auto;
+    border-radius: 25px;
+    transition: transform 200ms ease-in;
+} 
+
+.rounded-button {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background-color: transparent;
+    transition: border 0.2s ease-in-out;
+    border-radius: 100%;
+    box-sizing: border-box;
+    border: 1px solid transparent;
+    padding: 18px 8px;
+    
+    span {
+        font-size: 30px;
+    }
+}
+
+.rounded-button:hover {
+    background-color: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    cursor: pointer;
+}
