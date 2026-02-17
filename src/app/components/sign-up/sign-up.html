@@ -1,0 +1,29 @@
+<p>sign-up works!</p>
+<div class="signup-box">
+    <div class="logo-container">
+        <img class="logo" src="assets/brand/logo.png">
+    </div>
+    <h1 class="signup-header">
+        Signup
+    </h1>
+    <div class="signup-info" [formGroup]="signup_form">
+        <div class="divider" [style.color]="error ? 'red' : 'white'">
+            <span>{{ signup_message }}</span>
+        </div>
+        <input placeholder="Username" class="default-input signup-input" formControlName="username">
+        <input type="password" placeholder="Password" class="default-input signup-input" formControlName="password">
+        <input type="password" placeholder="Password (again)" class="default-input signup-input" formControlName="password_repeat">
+        <button class="default-button signup-button" routerLink="/signin">
+            <span class="material-symbols-rounded">
+                login
+            </span>
+            Login
+        </button>
+        <button class="colored-button signup-button" (click)="signUp()">
+            <span class="material-symbols-rounded">
+                person_add
+            </span>
+            Create account
+        </button>
+    </div>
+</div>

@@ -1,0 +1,27 @@
+<div class="signin-box">
+    <div class="logo-container">
+        <img class="logo" src="assets/brand/logo.png">
+    </div>
+    <h1 class="signin-header">
+        Signin
+    </h1>
+    <div class="signin-info" [formGroup]="signin_form">
+        <div class="divider">
+            <span>Your Info</span>
+        </div>
+        <input placeholder="Username" class="default-input signin-input" formControlName="username">
+        <input type="password" placeholder="Password" class="default-input signin-input" formControlName="password">
+        <button class="default-button signin-button" routerLink="/signup">
+            <span class="material-symbols-rounded">
+                person_add
+            </span>
+            Create Account
+        </button>
+        <button class="colored-button signin-button" (click)="signin()">
+            <span class="material-symbols-rounded">
+                login
+            </span>
+            Sign in
+        </button>
+    </div>
+</div>

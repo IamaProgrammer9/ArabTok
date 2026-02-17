@@ -1,11 +1,11 @@
-<img src="assets/brand/logo.png" alt="ArabTok Logo" class="logo">
+<img src="assets/brand/logo.png" alt="ArabTok Logo" class="logo" routerLink="/">
 <div class="search-bar">
     <input type="text" placeholder="Search" class="search-input">
     <button class="search">
         <span class="search-icon material-symbols-rounded">search</span>
     </button>
 </div>
-<div class="sidebar-item">
+<div class="sidebar-item" routerLink="/">
     <span class="material-symbols-rounded">home</span>
     <span class="item-label">Home</span>
 </div>
@@ -32,7 +32,7 @@
 @if (is_signed_in) {
 
 } @else {
-    <button class="signin-button">
+    <button class="signin-button" routerLink="/signin">
         <span class="material-symbols-rounded">login</span>
         Log in
     </button>
