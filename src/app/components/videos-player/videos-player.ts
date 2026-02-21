@@ -1,87 +1,63 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
+import { VideosService } from '../../services/videos-service';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-videos-player',
   imports: [],
   templateUrl: './videos-player.html',
-  styleUrl: './videos-player.scss',
+  styleUrls: ['./videos-player.scss'],
 })
 export class VideosPlayer {
-  @ViewChild('videosContainer', { static: false })
-  videosContainer!: ElementRef<HTMLDivElement>;
+  constructor(private videosService: VideosService) {}
+  
+  @ViewChild('videosContainer') videosContainer!: ElementRef<HTMLElement>;
+  videos_list: string[] = [];
 
-  video_urls: string[] = [
-    'assets/test/test_vid.mov',
-    'assets/test/test_vid.mov',
-  ]
-  visible_video_index: number = 0;
-
-  ngAfterViewInit() {
-    let video = this.getVideo();
-    this.addVideoUrl(video);
-    this.videosContainer.nativeElement.insertAdjacentHTML(
-      `beforeend`,
-      `
-      <video autoplay muted controls loop class="video">
-          <source src="${video}">
-      </video>
-      `
-    );
+  async ngAfterViewInit() {
+    await this.loadInitialVideo();
   }
 
-  goDown() {
-    // Acquire the current viewed video element
-    let videoElement = this.videosContainer.nativeElement.children[0];
-    // Add another video
-    if (this.visible_video_index < this.video_urls.length-1) {
-      let video_url = this.video_urls[this.visible_video_index];
-      this.visible_video_index += 1;
-      let newVideo = createElementFromHTML(
-        `
-          <video autoplay muted controls loop class="video">
-            <source src="${video_url}">
-          </video>
-        `
-      ) as HTMLElement;
-      newVideo.style.transition = 'none';
-      newVideo.style.transform = 'translateY(100%)';
-      this.videosContainer.nativeElement.appendChild(newVideo as any);
-      newVideo.getBoundingClientRect();
-      newVideo.style.transition = 'transform 300ms ease';
-      requestAnimationFrame(() => {
-        newVideo.style.transform = 'translateY(0%)';
-      });
-    }
+  async loadInitialVideo() {
+    let newVideo = await this.getNewVideo();
+    this.videos_list.push(newVideo);
+    this.appendVideoElement(newVideo);
+  }
 
-    // transform the video smoothly to the top
-    (videoElement as any).style.transform = 'translateY(-100%)';
+  async goDown() {
+    // previous element
+    const previousElement = this.videosContainer.nativeElement.children[0];
+    let newVideo = await this.getNewVideo();
+    this.videos_list.push(newVideo);
+    this.appendVideoElement(newVideo);
     setTimeout(() => {
-      (videoElement as any).remove();
-    }, 200)
+      this.videosContainer.nativeElement.scrollTo({
+        top: this.videosContainer.nativeElement.scrollHeight,
+        behavior: 'smooth'
+      });
+    }, 50)
   }
 
-  getVideo(): string {
-    return 'assets/test/test_vid.mov'
-  }
-
-  addVideoUrl(url: string) {
-    this.video_urls.push(url);
-  }
-
-  addVideoElement(url: string) {
-    this.videosContainer.nativeElement.insertAdjacentHTML(
-      'beforeend',
-      `
-      <video autoplay muted controls loop class="video">
-          <source src="${url}">
+  appendVideoElement(url: string) {
+    const el = createElementFromHTML(`
+      <video autoplay class="video" autoplay>
+        <source src="${url}">
       </video>
-      `
-    )
+    `)
+    this.videosContainer.nativeElement.insertAdjacentElement('beforeend', el);
+  }
+
+  async getNewVideo(): Promise<string> {
+    const response = await firstValueFrom(
+      this.videosService.getRandomVideo()
+    );
+
+    return response.video_url;
   }
 }
 
-function createElementFromHTML(html: string) {
+function createElementFromHTML(html: string): Element {
   const template = document.createElement('template');
   template.innerHTML = html.trim();
-  return template.content.firstElementChild;
+  return template.content.firstElementChild as Element;
 }

@@ -1,5 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { UserService } from '../../services/user-service';
+import { Subscription } from 'rxjs';
+import { OverlayHandle, OverlayService } from '../../services/overlay-service';
+import { PublishVideo } from '../publish-video/publish-video';
 
 @Component({
   selector: 'app-side-bar',
@@ -10,6 +14,22 @@ import { RouterModule } from '@angular/router';
   styleUrl: './side-bar.scss',
 })
 export class SideBar {
-  is_signed_in = false;
-  user_name = '';
+  constructor(
+    public userService: UserService,
+    public overlayService: OverlayService,
+  ) {}
+
+  overlay!: OverlayHandle;
+
+  openPublishVideoOverlay() {
+    this.overlay = this.overlayService.open(PublishVideo, {
+      onOutput: (componentRef) => {
+        componentRef.instance.closed.subscribe(() => {
+          this.overlay?.close();
+        });
+      }
+    });
+  }
+
+  closeOverlay() {}
 }

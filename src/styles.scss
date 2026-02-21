@@ -122,3 +122,28 @@ html, body {
     align-items: center;
     flex-direction: column;
 }
+
+.my-backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    color: white;
+}
+
+.divider span {
+    padding: 0 12px;
+    /* space between text and lines */
+    white-space: nowrap;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ccc;
+}

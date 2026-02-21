@@ -25,12 +25,15 @@
     <span class="material-symbols-rounded">sports_esports</span>
     <span class="item-label">Gaming</span>
 </div>
-<div class="sidebar-item">
-    <span class="material-symbols-rounded">account_circle</span>
-    <span class="item-label">Account</span>
-</div>
-@if (is_signed_in) {
-
+@if (userService.isSignedIn()) {
+    <div class="user-box">
+        <span class="material-symbols-rounded">person</span>
+        {{ userService.userName() }}
+    </div>
+    <button class="sidebar-button" (click)="openPublishVideoOverlay()">
+        <span class="material-symbols-rounded">add</span>
+        Create
+    </button>
 } @else {
     <button class="signin-button" routerLink="/signin">
         <span class="material-symbols-rounded">login</span>

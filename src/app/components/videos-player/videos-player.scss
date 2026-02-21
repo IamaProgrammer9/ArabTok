@@ -1,80 +1,54 @@
 :host {
-    width: 100%;
     height: 100%;
+    width: 100%;
+}
+
+.video-navigation-controls {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    right: 10px;
+    position: absolute;
+}
+
+.rounded {
+    border-radius: 100%;
+}
+
+.videos-player-button {
+    width: 60px;
+    height: 60px;
+
+    span {
+        font-size: 32px;
+        display: flex;
+        justify-content: center;
+        align-content: center;
+    }
 }
 
 .centered {
     height: 100%;
-    position: fixed;
+    position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    display: grid;
-    grid-template-columns: 1fr 70px;
-}
-
-.right-controls {
-    height: 100%;
-    position: fixed;
-    top: 50%;
-    right: 0%;
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
-    transform: translate(-50%, -50%);
-    gap: 8px;
+    overflow-y: scroll;
 }
 
-.videos-container {
+.centered::-webkit-scrollbar {
+    display: none;
+}
+
+.video {
     width: auto;
-    min-width: 600px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    padding: 0px 10px; 
-}
-
-.video-controls {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: end;
-    align-items: center;
-    flex-direction: column;
-    padding: 12px;
-    gap: 5px;
-    box-sizing: border-box;
-
-    .video-control {
-        width: 65px;
-        height: 65px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        background-color: transparent;
-        transition: border 0.2s ease-in-out;
-        border-radius: 100%;
-        box-sizing: border-box;
-        border: 1px solid transparent;
-        padding: 18px 8px;
-        
-        span {
-            font-size: 30px;
-        }
-    }
-
-    .video-control:hover {
-        background-color: rgba(255, 255, 255, 0.035);
-        border: 1px solid rgba(255, 255, 255, 0.065);
-        cursor: pointer;
-    }
-
-    .video-control-text {
-        color: white;
-        font-size: 14px;
-        margin-bottom: 5px;
-    }
+    height: auto;
+    max-height: 95vh;
+    border-radius: 25px;
+    display: block;
 }

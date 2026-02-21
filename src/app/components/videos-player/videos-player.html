@@ -1,44 +1,14 @@
-<div class="centered">
-    <div class="videos-container" #videosContainer>
-    </div>
-    <div class="video-controls">
-        <button class="video-control">
-            <span class="material-symbols-rounded">thumb_up</span>
-        </button>
-        <span class="video-control-text">
-            Like
-        </span>
-        <button class="video-control">
-            <span class="material-symbols-rounded">thumb_down</span>
-        </button>
-        <span class="video-control-text">
-            Dislike
-        </span>
-        <button class="video-control">
-            <span class="material-symbols-rounded">comment</span>
-        </button>
-        <span class="video-control-text">
-            Comment
-        </span>
-        <button class="video-control">
-            <span class="material-symbols-rounded">forward</span>
-        </button>
-        <span class="video-control-text">
-            Share
-        </span>
-        <button class="video-control">
-            <span class="material-symbols-rounded">history</span>
-        </button>
-        <span class="video-control-text">
-            Remix
-        </span>
-    </div>
+<div class="centered" #videosContainer>
 </div>
-<div class="right-controls">
-    <button class="rounded-button">
-        <span class="material-symbols-rounded">arrow_upward</span>
+<div class="video-navigation-controls">
+    <button class="default-button rounded videos-player-button">
+        <span class="material-symbols-rounded">
+            arrow_upward
+        </span>
     </button>
-    <button class="rounded-button" (click)="goDown()">
-        <span class="material-symbols-rounded">arrow_downward</span>
+    <button class="default-button rounded videos-player-button" (click)="goDown()">
+        <span class="material-symbols-rounded">
+            arrow_downward
+        </span>
     </button>
 </div>

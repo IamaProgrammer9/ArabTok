@@ -1,0 +1,46 @@
+<div class="publish-video">
+    <div class="publish-video-header">
+        <div class="publish-video-title">
+            <span class="material-symbols-rounded add-icon">add</span>
+            Publish on ArabTok
+        </div>
+        <div class="publish-video-controls">
+            <button class="default-button close-button" (click)="close()">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+    </div>
+    <form class="publish-video-left" [formGroup]="form">
+        <div class="divider">
+            <span [class.error]="error">{{ message }}</span>
+        </div>
+        <input formControlName="title" class="default-input publish-video-input" placeholder="Title">
+        <textarea formControlName="description" class="default-input publish-video-textarea" placeholder="Description"></textarea>
+        <input #chooseVideoInput type="file" class="choose-video-input" (change)="onVideoChange($event)">
+        <button class="colored-button" (click)="chooseVideoInput.click()" type="button">
+            <span class="material-symbols-rounded">
+                video_file
+            </span>
+            <span>
+                Add video
+            </span>
+        </button>
+    </form>
+    <div class="publish-video-right">
+        @if (video_snapshot) {
+            <img class="video-preview-image" [src]="video_snapshot">
+        } @else {
+            <div class="video-preview-unavailable">
+                <span class="material-symbols-rounded">
+                    file_upload_off
+                </span>
+            </div>
+        }
+        <button class="colored-button" (click)="publishVideo()">
+            <span class="material-symbols-rounded">
+                upload
+            </span>
+            Publish
+        </button>
+    </div>
+</div>

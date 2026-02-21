@@ -8,7 +8,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
           Authorization: `Bearer ${signin_token}`
         }
     });
-    console.log(signin_token);
   }
   return next(req);
 };
